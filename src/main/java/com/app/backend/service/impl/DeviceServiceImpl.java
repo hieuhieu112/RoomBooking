@@ -4,6 +4,7 @@ import java.time.Duration;
 import java.time.LocalDateTime;
 import java.util.Arrays;
 import java.util.List;
+import java.util.stream.Collectors;
 
 import com.app.backend.constant.RedisKey;
 import com.app.backend.dtos.internal.DeviceQuantityAvailable;
@@ -55,13 +56,17 @@ public class DeviceServiceImpl implements DeviceService {
     public List<DeviceQuantityAvailable> getAllQuantityAvailable(
             LocalDateTime startTime, List<Integer> ids, LocalDateTime endTime, Integer idException
     ) {
-        List<DeviceQuantityAvailable> a = repo.findAllQuantityAvailable(
+        // Bind a single PostgreSQL array value, including null (all) and {} (none).
+        String deviceIds = ids == null ? null : ids.stream()
+                .map(String::valueOf).collect(Collectors.joining(",", "{", "}"));
+        return repo.findAllQuantityAvailable(
                 startTime == null ? null : startTime.toString(),
-                ids,
+                deviceIds,
                 endTime == null ? null : endTime.toString(),
                 idException
-        );
-        return a;
+        ).stream().map(row -> new DeviceQuantityAvailable(
+                row.getDeviceId(), row.getDeviceName(), row.getTrackingType(), row.getAvailableQuantity()
+        )).toList();
     }
 
     @Override

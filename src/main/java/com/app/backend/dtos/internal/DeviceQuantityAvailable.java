@@ -14,5 +14,5 @@ public class DeviceQuantityAvailable {
     private Integer deviceId;
     private String deviceName;
     private String trackingType;
-    private Integer availableQuantity;
+    private Long availableQuantity;
 }

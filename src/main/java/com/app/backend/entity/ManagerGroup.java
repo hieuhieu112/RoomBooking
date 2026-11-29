@@ -21,6 +21,7 @@ public class ManagerGroup {
     private String name;
 
     @OneToMany(mappedBy = "managerGroup")
+    @JsonIgnore
     private List<User> users;
 
     @OneToMany(mappedBy = "managerGroup")
@@ -29,5 +30,6 @@ public class ManagerGroup {
 //            joinColumns = @JoinColumn(name = "manager_group_id"),
 //            inverseJoinColumns = @JoinColumn(name = "room_id")
 //    )
+    @JsonIgnore
     private List<Room> rooms;
 }

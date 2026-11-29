@@ -91,17 +91,17 @@ public enum ErrorCode {
     DEVICE_BORROW_QUANTITY_EXCEED("ERROR.DEVICE_BORROW.QUANTITY_EXCEED", "So luong muon thiet bi da vuot qua so luong kha dung", HttpStatus.BAD_REQUEST),
     DEVICE_BORROW_DUPLICATE_DEVICE("ERROR.DEVICE_BORROW.DUPLICATE_DEVICE", "Thiet bi bi trung", HttpStatus.CONFLICT),
     // ===== DEVICE_MODEL =====
-    DEVICE_MODEL_NOT_FOUND("ERROR.DEVICE_MODEL_NOT_FOUND", "Không tìm thấy model thiết bị", HttpStatus.NOT_FOUND),
+    DEVICE_MODEL_NOT_FOUND("ERROR.DEVICE_MODEL.NOT_FOUND", "Không tìm thấy model thiết bị", HttpStatus.NOT_FOUND),
     // ===== DEVICE_INCIENT =====
-    DEVICE_INCIENT_NOT_FOUND("ERROR.DEVICE_INCIENT_NOT_FOUND", "Không tìm thấy ICIENT thiết bị", HttpStatus.NOT_FOUND),
+    DEVICE_INCIENT_NOT_FOUND("ERROR.DEVICE_INCIENT.NOT_FOUND", "Không tìm thấy ICIENT thiết bị", HttpStatus.NOT_FOUND),
 
     // ===== ROOM_TYPE =====
-    ROOM_TYPE_NOT_FOUND("ERROR.ROOM_TYPE_NOT_FOUND", "Không tìm thấy loại phòng", HttpStatus.NOT_FOUND),
+    ROOM_TYPE_NOT_FOUND("ERROR.ROOM_TYPE.NOT_FOUND", "Không tìm thấy loại phòng", HttpStatus.NOT_FOUND),
     // ===== ROOM =====
-
-    ROOM_NAME_EXISTS("ERROR.ROOM_NAME_EXISTS", "Tên phòng đã tồn tại", HttpStatus.BAD_REQUEST),
-    ROOM_NOT_FOUND("ERROR.ROOM_NOT_FOUND", "Không tìm thấy phòng", HttpStatus.NOT_FOUND),
-    ROOM_NOT_AVAILABLE("ERROR.ROOM_NOT_AVAILABLE", "Phòng hiện không thể đặt", HttpStatus.BAD_REQUEST),
+    ROOM_NOT_MANAGER("ERROR.ROOM.NOT_MANAGER", "Tên phòng đã tồn tại", HttpStatus.BAD_REQUEST),
+    ROOM_NAME_EXISTS("ERROR.ROOM.NAME_EXISTS", "Phòng không có quản lý", HttpStatus.BAD_REQUEST),
+    ROOM_NOT_FOUND("ERROR.ROOM.NOT_FOUND", "Không tìm thấy phòng", HttpStatus.NOT_FOUND),
+    ROOM_NOT_AVAILABLE("ERROR.ROOM.NOT_AVAILABLE", "Phòng hiện không thể đặt", HttpStatus.BAD_REQUEST),
 
 
     // ===== Booking =====

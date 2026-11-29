@@ -6,8 +6,7 @@ import java.util.List;
 import java.util.Objects;
 import java.util.stream.Collectors;
 
-import com.app.backend.dtos.internal.AuthContext;
-import com.app.backend.dtos.internal.DeviceQuantityAvailable;
+import com.app.backend.dtos.internal.*;
 import com.app.backend.entity.*;
 import com.app.backend.entity.enumm.BookingStatus;
 import com.app.backend.entity.enumm.NotificationType;
@@ -17,6 +16,7 @@ import com.app.backend.redis.NotificationEvent;
 import com.app.backend.redis.NotificationPublisher;
 import com.app.backend.service.AuthContextService;
 import com.app.backend.service.intf.DeviceBorrowDetailService;
+import com.app.backend.service.intf.JobService;
 import jakarta.persistence.LockModeType;
 import lombok.AllArgsConstructor;
 import org.springframework.data.domain.Page;
@@ -41,7 +41,7 @@ public class BookingServiceImpl implements BookingService {
     private final DeviceServiceImpl deviceService;
     private final NotificationPublisher notificationPublisher;
     private final ManagerGroupServiceImpl managerGroupService;
-
+    private final JobService jobService;
     private final DeviceBorrowDetailService deviceBorrowDetailService;
 
     public BookingResponse mapToResponse(Booking entity) {
@@ -197,13 +197,31 @@ public class BookingServiceImpl implements BookingService {
             entity.setDeviceBorrowDetail(deviceBorrowDetails);
         }
 
-
         entity.setUserApproved(null);
+        if(room.getManagerGroup() == null || room.getManagerGroup().getUsers() == null || room.getManagerGroup().getUsers().isEmpty()){
+            throw new CommonException(ErrorCode.ROOM_NOT_MANAGER);
+        }
         entity = repo.save(entity);
         if(entity.getStatus().equals(BookingStatus.INPROCESS)){
-            sendNotificationToApproval(room, room.getManagerGroup().getUsers(), entity.getId());
+            JobBooking jobBooking = convertToJobBooking(entity);
+            jobService.bookingSaveNotify(jobBooking);
+//            sendNotificationToApproval(room, room.getManagerGroup().getUsers(), entity.getId());
         }
         return (entity);
+    }
+
+    private JobBooking convertToJobBooking(Booking booking){
+        Room room = booking.getRoom();
+        List<JobUserAccount> managerEmail = room.getManagerGroup().getUsers().stream().map(User::getAccount).toList();
+        JobRoom jobRoom = new JobRoom(room.getId(), room.getName(), room.getHouse().getName(), managerEmail);
+        JobBooking jobBooking = new JobBooking(booking.getId(), booking.getNote(), booking.getReason(),
+                booking.getStartTime(), booking.getEndTime(),
+                booking.getUserUsing().getAccount()//,booking.getDeviceBorrowDetail()
+                 , jobRoom,
+                booking.getCreatedBy()
+        );
+
+        return jobBooking;
     }
 
     @Transactional
@@ -294,10 +312,17 @@ public class BookingServiceImpl implements BookingService {
 
             deleteDeviceBorrowByBookingID(id);
         }
+        if(room.getManagerGroup() == null || room.getManagerGroup().getUsers() == null || room.getManagerGroup().getUsers().isEmpty()){
+            throw new CommonException(ErrorCode.ROOM_NOT_MANAGER);
+        }
         entity = repo.save(entity);
 
         if(entity.getStatus().equals(BookingStatus.INPROCESS)){
-            sendNotificationToApproval(room, room.getManagerGroup().getUsers(), entity.getId());
+
+            JobBooking jobBooking = convertToJobBooking(entity);
+            jobService.bookingSaveNotify(jobBooking);
+//            jobService.bookingSaveNotify(entity);
+            //sendNotificationToApproval(room, room.getManagerGroup().getUsers(), entity.getId());
         }
         return (entity);
     }

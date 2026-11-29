@@ -2,6 +2,7 @@ D:\document\unknow\web\RBA\AIigenRB\src\main\java\com\app\backend\dtos\request\D
 D:\document\unknow\web\RBA\AIigenRB\src\main\java\com\app\backend\entity\ManufacturerDevice.java
 D:\document\unknow\web\RBA\AIigenRB\src\main\java\com\app\backend\exception\utils\FieldErrorResponse.java
 D:\document\unknow\web\RBA\AIigenRB\src\main\java\com\app\backend\entity\Role.java
+D:\document\unknow\web\RBA\AIigenRB\src\main\java\com\app\backend\scheduler\Scheduler.java
 D:\document\unknow\web\RBA\AIigenRB\src\main\java\com\app\backend\dtos\request\UserRequest.java
 D:\document\unknow\web\RBA\AIigenRB\src\main\java\com\app\backend\dtos\response\BookingResponse.java
 D:\document\unknow\web\RBA\AIigenRB\src\main\java\com\app\backend\entity\enumm\BookingStatus.java
@@ -21,6 +22,7 @@ D:\document\unknow\web\RBA\AIigenRB\src\main\java\com\app\backend\entity\enumm\D
 D:\document\unknow\web\RBA\AIigenRB\src\main\java\com\app\backend\config\SecurityConfig.java
 D:\document\unknow\web\RBA\AIigenRB\src\main\java\com\app\backend\redis\RedisConfig.java
 D:\document\unknow\web\RBA\AIigenRB\src\main\java\com\app\backend\dtos\response\RoomTypeResponse.java
+D:\document\unknow\web\RBA\AIigenRB\src\main\java\com\app\backend\service\intf\JobService.java
 D:\document\unknow\web\RBA\AIigenRB\src\main\java\com\app\backend\service\impl\NotificationServiceIml.java
 D:\document\unknow\web\RBA\AIigenRB\src\main\java\com\app\backend\dtos\response\RoleResponse.java
 D:\document\unknow\web\RBA\AIigenRB\src\main\java\com\app\backend\service\impl\RoleServiceImpl.java
@@ -41,6 +43,7 @@ D:\document\unknow\web\RBA\AIigenRB\src\main\java\com\app\backend\dtos\response\
 D:\document\unknow\web\RBA\AIigenRB\src\main\java\com\app\backend\controller\BookingController.java
 D:\document\unknow\web\RBA\AIigenRB\src\main\java\com\app\backend\config\AppProperties.java
 D:\document\unknow\web\RBA\AIigenRB\src\main\java\com\app\backend\dtos\request\RefreshTokenRequest.java
+D:\document\unknow\web\RBA\AIigenRB\src\main\java\com\app\backend\entity\enumm\JobStatus.java
 D:\document\unknow\web\RBA\AIigenRB\src\main\java\com\app\backend\dtos\request\RoleRequest.java
 D:\document\unknow\web\RBA\AIigenRB\src\main\java\com\app\backend\entity\SystemLog.java
 D:\document\unknow\web\RBA\AIigenRB\src\main\java\com\app\backend\dtos\response\RefreshTokenResponse.java
@@ -56,6 +59,7 @@ D:\document\unknow\web\RBA\AIigenRB\src\main\java\com\app\backend\controller\Dev
 D:\document\unknow\web\RBA\AIigenRB\src\main\java\com\app\backend\service\impl\AuthServicesImpl.java
 D:\document\unknow\web\RBA\AIigenRB\src\main\java\com\app\backend\controller\DeviceIncidentDetailController.java
 D:\document\unknow\web\RBA\AIigenRB\src\main\java\com\app\backend\dtos\internal\AuthDetails.java
+D:\document\unknow\web\RBA\AIigenRB\src\main\java\com\app\backend\entity\Job.java
 D:\document\unknow\web\RBA\AIigenRB\src\main\java\com\app\backend\entity\DeviceBorrowDetail.java
 D:\document\unknow\web\RBA\AIigenRB\src\main\java\com\app\backend\dtos\response\RoomImageResponse.java
 D:\document\unknow\web\RBA\AIigenRB\src\main\java\com\app\backend\dtos\request\BookingRequest.java
@@ -77,6 +81,7 @@ D:\document\unknow\web\RBA\AIigenRB\src\main\java\com\app\backend\dtos\request\F
 D:\document\unknow\web\RBA\AIigenRB\src\main\java\com\app\backend\dtos\response\DeviceModelResponse.java
 D:\document\unknow\web\RBA\AIigenRB\src\main\java\com\app\backend\service\intf\RoomTypeService.java
 D:\document\unknow\web\RBA\AIigenRB\src\main\java\com\app\backend\entity\House.java
+D:\document\unknow\web\RBA\AIigenRB\src\main\java\com\app\backend\dtos\internal\NotificationMessage.java
 D:\document\unknow\web\RBA\AIigenRB\src\main\java\com\app\backend\service\intf\AuthServices.java
 D:\document\unknow\web\RBA\AIigenRB\src\main\java\com\app\backend\controller\UserController.java
 D:\document\unknow\web\RBA\AIigenRB\src\main\java\com\app\backend\repository\RoleRepository.java
@@ -96,11 +101,13 @@ D:\document\unknow\web\RBA\AIigenRB\src\main\java\com\app\backend\redis\Notifica
 D:\document\unknow\web\RBA\AIigenRB\src\main\java\com\app\backend\exception\ErrorCode.java
 D:\document\unknow\web\RBA\AIigenRB\src\main\java\com\app\backend\controller\DeviceCategoryController.java
 D:\document\unknow\web\RBA\AIigenRB\src\main\java\com\app\backend\entity\baseEntity\BaseEntity.java
+D:\document\unknow\web\RBA\AIigenRB\src\main\java\com\app\backend\dtos\internal\JobRoom.java
 D:\document\unknow\web\RBA\AIigenRB\src\main\java\com\app\backend\controller\advices\ResponseWrapperAdvice.java
 D:\document\unknow\web\RBA\AIigenRB\src\main\java\com\app\backend\dtos\request\ConfirmForgetPassRequest.java
 D:\document\unknow\web\RBA\AIigenRB\src\main\java\com\app\backend\service\impl\DeviceBorrowDetailServiceImpl.java
 D:\document\unknow\web\RBA\AIigenRB\src\main\java\com\app\backend\constant\ManagerPathConstant.java
 D:\document\unknow\web\RBA\AIigenRB\src\main\java\com\app\backend\dtos\response\DataResponse.java
+D:\document\unknow\web\RBA\AIigenRB\src\main\java\com\app\backend\repository\JobRepository.java
 D:\document\unknow\web\RBA\AIigenRB\src\main\java\com\app\backend\controller\ManagerGroupController.java
 D:\document\unknow\web\RBA\AIigenRB\src\main\java\com\app\backend\dtos\request\UserRegisterRequest.java
 D:\document\unknow\web\RBA\AIigenRB\src\main\java\com\app\backend\service\intf\DeviceModelService.java
@@ -112,10 +119,12 @@ D:\document\unknow\web\RBA\AIigenRB\src\main\java\com\app\backend\service\impl\D
 D:\document\unknow\web\RBA\AIigenRB\src\main\java\com\app\backend\dtos\response\DeviceIncidentResponse.java
 D:\document\unknow\web\RBA\AIigenRB\src\main\java\com\app\backend\service\intf\BookingService.java
 D:\document\unknow\web\RBA\AIigenRB\src\main\java\com\app\backend\constant\RedisKey.java
+D:\document\unknow\web\RBA\AIigenRB\src\main\java\com\app\backend\service\impl\JobServiceImpl.java
 D:\document\unknow\web\RBA\AIigenRB\src\main\java\com\app\backend\controller\ManufacturerDeviceController.java
 D:\document\unknow\web\RBA\AIigenRB\src\main\java\com\app\backend\entity\DeviceIncident.java
 D:\document\unknow\web\RBA\AIigenRB\src\main\java\com\app\backend\generator\EnumJsonGenerator.java
 D:\document\unknow\web\RBA\AIigenRB\src\main\java\com\app\backend\dtos\request\AdminResetPasswordRequest.java
+D:\document\unknow\web\RBA\AIigenRB\src\main\java\com\app\backend\dtos\internal\JobUserAccount.java
 D:\document\unknow\web\RBA\AIigenRB\src\main\java\com\app\backend\dtos\request\ManufacturerDeviceRequest.java
 D:\document\unknow\web\RBA\AIigenRB\src\main\java\com\app\backend\dtos\request\UserUpdateRequest.java
 D:\document\unknow\web\RBA\AIigenRB\src\main\java\com\app\backend\service\RedisService.java
@@ -134,6 +143,7 @@ D:\document\unknow\web\RBA\AIigenRB\src\main\java\com\app\backend\repository\Hou
 D:\document\unknow\web\RBA\AIigenRB\src\main\java\com\app\backend\service\impl\AdminUserService.java
 D:\document\unknow\web\RBA\AIigenRB\src\main\java\com\app\backend\dtos\response\DeviceBorrowDetailResponse.java
 D:\document\unknow\web\RBA\AIigenRB\src\main\java\com\app\backend\service\impl\DeviceModelServiceImpl.java
+D:\document\unknow\web\RBA\AIigenRB\src\main\java\com\app\backend\entity\enumm\JobType.java
 D:\document\unknow\web\RBA\AIigenRB\src\main\java\com\app\backend\entity\enumm\RoomStatus.java
 D:\document\unknow\web\RBA\AIigenRB\src\main\java\com\app\backend\controller\RoomTypeController.java
 D:\document\unknow\web\RBA\AIigenRB\src\main\java\com\app\backend\dtos\request\AdminLockUserRequest.java
@@ -196,4 +206,5 @@ D:\document\unknow\web\RBA\AIigenRB\src\main\java\com\app\backend\dtos\response\
 D:\document\unknow\web\RBA\AIigenRB\src\main\java\com\app\backend\dtos\response\ManagerGroupResponse.java
 D:\document\unknow\web\RBA\AIigenRB\src\main\java\com\app\backend\service\intf\DeviceIncidentService.java
 D:\document\unknow\web\RBA\AIigenRB\src\main\java\com\app\backend\service\intf\SystemLogService.java
+D:\document\unknow\web\RBA\AIigenRB\src\main\java\com\app\backend\dtos\internal\JobBooking.java
 D:\document\unknow\web\RBA\AIigenRB\src\main\java\com\app\backend\controller\DeviceBorrowDetailController.java

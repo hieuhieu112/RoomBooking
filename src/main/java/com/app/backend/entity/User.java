@@ -1,5 +1,6 @@
 package com.app.backend.entity;
 
+import com.app.backend.dtos.internal.JobUserAccount;
 import com.app.backend.entity.baseEntity.BaseEntity;
 import com.app.backend.entity.enumm.Status;
 import com.app.backend.exception.CommonException;
@@ -125,5 +126,9 @@ public class User extends BaseEntity implements UserDetails {
     public boolean isManager() {
         return roles.stream()
                 .anyMatch(role -> Boolean.TRUE.equals(role.getIsManager()));
+    }
+
+    public JobUserAccount getAccount(){
+        return new JobUserAccount(username, email, id);
     }
 }

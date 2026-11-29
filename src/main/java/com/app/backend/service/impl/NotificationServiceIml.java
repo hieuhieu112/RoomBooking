@@ -75,8 +75,8 @@ public class NotificationServiceIml implements NotificationService {
                 .referenceId(event.getReferenceId())
                 .isRead(false)
                 .build();
-        n.setCreatedBy(event.getUserId());
-        n.setModifyBy(event.getUserId());
+        n.setCreatedBy(event.getUserCreatedId());
+        n.setModifyBy(event.getUserCreatedId());
 
         return repository.save(n);
     }

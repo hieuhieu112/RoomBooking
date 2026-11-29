@@ -1,7 +1,5 @@
 package com.app.backend.repository;
 
-import com.app.backend.dtos.internal.DeviceQuantityAvailable;
-import com.app.backend.entity.Room;
 import jakarta.persistence.LockModeType;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Lock;
@@ -11,7 +9,6 @@ import org.springframework.stereotype.Repository;
 import com.app.backend.entity.Device;
 
 import java.util.List;
-import java.util.Optional;
 
 @Repository
 public interface DeviceRepository extends JpaRepository<Device, Integer> {
@@ -22,17 +19,26 @@ public interface DeviceRepository extends JpaRepository<Device, Integer> {
     List<Device> findByIdForUpdate(@Param("deviceIds") List<Integer> deviceIds);
 
     @Query(
-            value = "SELECT * from list_device_quantity_available_by_time( " +
+            value = "SELECT device_id AS \"deviceId\", device_name AS \"deviceName\", " +
+                    "tracking_type AS \"trackingType\", available_quantity AS \"availableQuantity\" " +
+                    "FROM list_device_quantity_available_by_time( " +
                     "CAST(:p_start AS timestamp)" +
-                    ",:p_device_id" +
+                    ",CAST(:p_device_id AS integer[])" +
                     ",CAST(:p_end_time AS timestamp)" +
-                    ",:p_id_exception)",
+                    ",CAST(:p_id_exception AS integer))",
             nativeQuery = true
     )
-    List<DeviceQuantityAvailable> findAllQuantityAvailable(
+    List<AvailableDeviceRow> findAllQuantityAvailable(
             @Param("p_start") String p_start,
-            @Param("p_device_id") List<Integer> p_device_id,
+            @Param("p_device_id") String p_device_id,
             @Param("p_end_time") String p_end_time,
             @Param("p_id_exception") Integer idException
     );
+
+    interface AvailableDeviceRow {
+        Integer getDeviceId();
+        String getDeviceName();
+        String getTrackingType();
+        Long getAvailableQuantity();
+    }
 }

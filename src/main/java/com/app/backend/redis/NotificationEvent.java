@@ -24,4 +24,7 @@ public class NotificationEvent {
     private Long referenceId;
 
     Map<String, Object> metadata;
+
+
+    private Integer userCreatedId;
 }
